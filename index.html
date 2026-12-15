@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Awrad Tracker" />
+  <meta name="theme-color" content="#ecfdf5" />
+  <title>Daily Awrad Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316a34a'/%3E%3Cpath d='M36 16a16 16 0 1 0 12 26.5A13 13 0 1 1 36 16z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f3fbf6;
+      --surface: #ffffff;
+      --green-50: #ecfdf5;
+      --green-100: #d1fae5;
+      --green-200: #a7f3d0;
+      --green-300: #6ee7b7;
+      --green-500: #22c55e;
+      --green-600: #16a34a;
+      --green-700: #15803d;
+      --green-800: #166534;
+      --text-main: #143322;
+      --text-muted: #527360;
+      --border: #d8efe0;
+      --shadow: 0 6px 20px rgba(21, 128, 61, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Malayalam", "Manjari", sans-serif;
+      background: linear-gradient(180deg, #e8f8ee 0%, var(--bg) 280px);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--green-800);
+      line-height: 1.25;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--green-50);
+      color: var(--green-800);
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: var(--green-100);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--green-600);
+      color: #ffffff;
+      border-color: var(--green-600);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-700);
+    }
+
+    /* Stats Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.05);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--green-700);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .main-grid {
+        grid-template-columns: 360px 1fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Calendar */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .cal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--green-800);
+    }
+
+    .cal-nav {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--green-50);
+      color: var(--green-800);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      background: var(--green-100);
+    }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .weekdays .special-day-col {
+      color: var(--green-700);
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .day-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: #f9fdfb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+      padding: 2px;
+    }
+
+    .day-cell.empty {
+      background: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .day-cell:hover:not(.empty) {
+      background: var(--green-50);
+      border-color: var(--green-200);
+    }
+
+    .day-cell.today {
+      border-color: var(--green-500);
+      background: var(--green-50);
+    }
+
+    .day-cell.selected {
+      background: var(--green-600);
+      color: #ffffff;
+      border-color: var(--green-700);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    }
+
+    .day-cell.completed:not(.selected) {
+      background: var(--green-100);
+      color: var(--green-800);
+      border-color: var(--green-300);
+    }
+
+    .day-num {
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .day-indicator {
+      height: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 3px;
+      width: 72%;
+    }
+
+    .check-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--green-700);
+    }
+
+    .day-cell.selected .check-badge {
+      color: #ffffff;
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(22, 163, 74, 0.18);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .day-cell.selected .mini-bar {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--green-600);
+      border-radius: 99px;
+    }
+
+    .day-cell.selected .mini-bar-fill {
+      background: #ffffff;
+    }
+
+    .special-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green-500);
+    }
+
+    .day-cell.selected .special-dot {
+      background: #dcfce7;
+    }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Checklist Panel */
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .selected-date-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--green-800);
+    }
+
+    .day-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--green-100);
+      color: var(--green-800);
+      margin-top: 4px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--green-50);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-500), var(--green-600));
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--green-700);
+      margin: 16px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 4px;
+    }
+
+    .awrad-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .awrad-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: #ffffff;
+      transition: all 0.18s ease;
+    }
+
+    .awrad-item.done {
+      background: var(--green-50);
+      border-color: var(--green-300);
+    }
+
+    .awrad-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .awrad-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .custom-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--green-300);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+
+    .awrad-item.done .custom-check {
+      background: var(--green-600);
+      border-color: var(--green-600);
+    }
+
+    .awrad-name {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .awrad-item.done .awrad-name {
+      color: var(--green-800);
+    }
+
+    .awrad-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Swalath 313 Counter */
+    .counter-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .counter-readout {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--green-700);
+      background: var(--green-50);
+      border: 1px solid var(--green-200);
+      padding: 6px 12px;
+      border-radius: 10px;
+      min-width: 96px;
+      text-align: center;
+    }
+
+    .counter-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .c-btn {
+      border: 1px solid var(--green-200);
+      background: #ffffff;
+      color: var(--green-800);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .c-btn:hover {
+      background: var(--green-100);
+    }
+
+    .c-btn:active {
+      transform: scale(0.95);
+    }
+
+    .c-btn.accent {
+      background: var(--green-600);
+      color: #ffffff;
+      border-color: var(--green-600);
+    }
+
+    .c-btn.reset {
+      color: #991b1b;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    /* Kahf 3 Pills */
+    .kahf-pills {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .kahf-pill {
+      flex: 1;
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1.5px solid var(--green-200);
+      background: #ffffff;
+      color: var(--green-800);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .kahf-pill.active {
+      background: var(--green-600);
+      color: #ffffff;
+      border-color: var(--green-600);
+    }
+
+    /* Special Highlight Box */
+    .special-box {
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+      border: 1.5px solid var(--green-200);
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 14px;
+    }
+
+    .special-box .section-title {
+      margin-top: 0;
+    }
+
+    /* Backup Footer */
+    .backup-bar {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .backup-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--green-800);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">☪</div>
+        <div>
+          <h1 id="appTitle">ദൈനംദിന ഔറാദ് ട്രാക്കർ</h1>
+          <p id="appSubtitle">കലണ്ടർ അനുസരിച്ച് നിങ്ങളുടെ ഔറാദുകൾ രേഖപ്പെടുത്താം</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="todayBtn" type="button">ഇന്ന്</button>
+        <button class="btn btn-primary" id="langBtn" type="button">English</button>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="statStreak">0</div>
+        <div class="stat-label" id="labelStreak">തുടർച്ചയായ ദിവസങ്ങൾ</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statMonthDone">0</div>
+        <div class="stat-label" id="labelMonthDone">ഈ മാസം പൂർത്തിയായത്</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statTodayPct">0%</div>
+        <div class="stat-label" id="labelSelectedPct">തിരഞ്ഞെടുത്ത ദിവസം</div>
+      </div>
+    </section>
+
+    <!-- Main Layout -->
+    <main class="main-grid">
+      <!-- Calendar Card -->
+      <section class="card">
+        <div class="cal-header">
+          <button class="icon-btn" id="prevMonth" type="button" aria-label="Previous Month">‹</button>
+          <div class="cal-title" id="calTitle"></div>
+          <button class="icon-btn" id="nextMonth" type="button" aria-label="Next Month">›</button>
+        </div>
+        <div class="weekdays" id="weekdaysRow"></div>
+        <div class="cal-days" id="calDays"></div>
+        <div class="cal-legend">
+          <div class="legend-item">
+            <span class="legend-swatch" style="background: var(--green-100); border: 1px solid var(--green-300);"></span>
+            <span id="legDone">പൂർത്തിയായത്</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch" style="background: var(--green-50); border: 1.5px solid var(--green-500);"></span>
+            <span id="legToday">ഇന്ന്</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch" style="background: var(--green-500); border-radius: 50%; width: 8px; height: 8px;"></span>
+            <span id="legSpecial">വ്യാഴം / വെള്ളി</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checklist Card -->
+      <section class="card">
+        <div class="day-header">
+          <div>
+            <div class="selected-date-title" id="selectedDateTitle"></div>
+            <div class="day-tag" id="dayTypeTag"></div>
+          </div>
+          <button class="btn" id="markAllBtn" type="button">എല്ലാം പൂർത്തിയാക്കുക</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progressLabel">പുരോഗതി</span>
+            <span id="progressCount">0 / 7</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="section-title" id="dailySectionTitle">ദൈനംദിന ഔറാദുകൾ</div>
+        <div class="awrad-list" id="dailyList"></div>
+
+        <div id="specialContainer"></div>
+
+        <!-- Backup Controls -->
+        <div class="backup-bar">
+          <div class="backup-note" id="backupNote">ഡാറ്റ ഈ ബ്രൗസറിൽ തനിയെ സേവ് ആകും.</div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" id="exportBtn" type="button">ബാക്കപ്പ് (Export)</button>
+            <button class="btn" id="importBtn" type="button">റീസ്റ്റോർ (Import)</button>
+            <input type="file" id="importInput" accept=".json" style="display:none;" />
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'daily_awrad_tracker_v1';
+    const LANG_KEY = 'daily_awrad_tracker_lang';
+
+    const DAILY_ITEMS = [
+      { id: 'juzu', en: '1 Juzu', ml: '1 ജുസ്അ്' },
+      { id: 'ayath10', en: '10 Ayath', ml: '10 ആയത്ത്' },
+      { id: 'mulk', en: 'Surah Al-Mulk', ml: 'സൂറത്തുൽ മുൽക്ക് (Mulk)' },
+      { id: 'waqia', en: 'Surah Al-Waqia', ml: 'സൂറത്തുൽ വാഖിഅ (Waqia)' },
+      { id: 'haddad', en: 'Haddad Ratib', ml: 'ഹദ്ദാദ് (Haddad)' },
+      { id: 'rawathiba', en: 'Rawathiba', ml: 'റവാതിബ (Rawathiba)' },
+      { id: 'swalath313', en: 'Swalath 313', ml: 'സ്വലാത്ത് 313', type: 'swalath', target: 313 }
+    ];
+
+    const THURSDAY_ITEMS = [
+      { id: 'thajeelul_futhooh', en: 'Thajeelul Futhooh', ml: 'തഅ്ജീലുൽ ഫുതൂഹ് (Thajeelul Futhooh)' },
+      { id: 'thajul_ulama_swalath', en: 'Thajul Ulama Swalath', ml: 'താജുൽ ഉലമ സ്വലാത്ത് (Thajul Ulama Swalath)' }
+    ];
+
+    const FRIDAY_ITEMS = [
+      { id: 'al_kahf_3', en: 'Al Kahf (3 Times)', ml: 'അൽ കഹ്ഫ് (3 തവണ)', type: 'kahf', target: 3 }
+    ];
+
+    const UI = {
+      ml: {
+        appTitle: 'ദൈനംദിന ഔറാദ് ട്രാക്കർ',
+        appSubtitle: 'കലണ്ടർ അനുസരിച്ച് നിങ്ങളുടെ ഔറാദുകൾ രേഖപ്പെടുത്താം',
+        today: 'ഇന്ന്',
+        langToggle: 'English',
+        streak: 'തുടർച്ചയായ ദിവസങ്ങൾ',
+        monthDone: 'ഈ മാസം പൂർത്തിയായത്',
+        selectedPct: 'തിരഞ്ഞെടുത്ത ദിവസം',
+        weekdays: ['ഞാ', 'തി', 'ചൊ', 'ബു', 'വ്യാ', 'വെ', 'ശ'],
+        fullDays: ['ഞായറാഴ്ച', 'തിങ്കളാഴ്ച', 'ചൊവ്വാഴ്ച', 'ബുധനാഴ്ച', 'വ്യാഴാഴ്ച', 'വെള്ളിയാഴ്ച', 'ശനിയാഴ്ച'],
+        months: ['ജനുവരി', 'ഫെബ്രുവരി', 'മാർച്ച്', 'ഏപ്രിൽ', 'മേയ്', 'ജൂൺ', 'ജൂലൈ', 'ഓഗസ്റ്റ്', 'സെപ്റ്റംബർ', 'ഒക്ടോബർ', 'നവംബർ', 'ഡിസംബർ'],
+        legDone: 'പൂർത്തിയായത്',
+        legToday: 'ഇന്ന്',
+        legSpecial: 'വ്യാഴം / വെള്ളി',
+        dailyTag: 'സാധാരണ ദിവസം • 7 ഔറാദുകൾ',
+        thuTag: 'വ്യാഴാഴ്ച പ്രത്യേക ഔറാദുകൾ ഉൾപ്പെടെ • 9 എണ്ണം',
+        friTag: 'വെള്ളിയാഴ്ച പ്രത്യേക ഔറാദ് ഉൾപ്പെടെ • 8 എണ്ണം',
+        markAll: 'എല്ലാം പൂർത്തിയാക്കുക',
+        clearAll: 'എല്ലാം ഒഴിവാക്കുക',
+        progress: 'ഇന്നത്തെ പുരോഗതി',
+        dailySection: 'ദൈനംദിന ഔറാദുകൾ (Daily)',
+        thuSection: 'വ്യാഴാഴ്ച പ്രത്യേക ഔറാദുകൾ (Thursday)',
+        friSection: 'വെള്ളിയാഴ്ച പ്രത്യേക ഔറാദ് (Friday)',
+        backupNote: 'വിവരങ്ങൾ നിങ്ങളുടെ ബ്രൗസറിൽ തനിയെ സേവ് ആകും.',
+        exportBtn: 'ബാക്കപ്പ് (Export)',
+        importBtn: 'റീസ്റ്റോർ (Import)',
+        swalathSub: 'തസ്ബീഹ് കൗണ്ടർ ഉപയോഗിച്ച് എണ്ണാം',
+        kahfSub: 'ഓരോ തവണ ഓതുമ്പോഴും താഴെ ടാപ്പ് ചെയ്യുക',
+        timeLabel: (n) => `${n}-ാം തവണ`,
+        doneBtn: '313 പൂർത്തിയായി',
+        resetBtn: 'റീസെറ്റ്',
+        exportedToast: 'ബാക്കപ്പ് ഫയൽ ഡൗൺലോഡ് ചെയ്തു!',
+        importedToast: 'ഡാറ്റ വിജയകരമായി റീസ്റ്റോർ ചെയ്തു!',
+        invalidFile: 'ശരിയായ ബാക്കപ്പ് ഫയൽ അല്ല!'
+      },
+      en: {
+        appTitle: 'Daily Awrad Tracker',
+        appSubtitle: 'Track your daily & weekly Awrad on the calendar',
+        today: 'Today',
+        langToggle: 'മലയാളം',
+        streak: 'Current Streak',
+        monthDone: 'Completed This Month',
+        selectedPct: 'Selected Day',
+        weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        fullDays: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        legDone: 'Completed',
+        legToday: 'Today',
+        legSpecial: 'Thu / Fri Special',
+        dailyTag: 'Regular Day • 7 Awrad',
+        thuTag: 'Includes Thursday Special • 9 Awrad',
+        friTag: 'Includes Friday Special • 8 Awrad',
+        markAll: 'Mark All Done',
+        clearAll: 'Clear All',
+        progress: 'Progress',
+        dailySection: 'Daily Awrad',
+        thuSection: 'Thursday Special Awrad',
+        friSection: 'Friday Special Awrad',
+        backupNote: 'Your progress is saved automatically in this browser.',
+        exportBtn: 'Export Backup',
+        importBtn: 'Import Backup',
+        swalathSub: 'Use the counter below to track 313',
+        kahfSub: 'Tap each pill as you complete each recitation',
+        timeLabel: (n) => `Time ${n}`,
+        doneBtn: 'Complete 313',
+        resetBtn: 'Reset',
+        exportedToast: 'Backup file downloaded!',
+        importedToast: 'Backup restored successfully!',
+        invalidFile: 'Invalid backup file!'
+      }
+    };
+
+    // Helpers for local date keys (avoids UTC offset bugs)
+    function formatDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function loadData() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+      } catch (e) {}
+    }
+
+    const now = new Date();
+    const state = {
+      lang: localStorage.getItem(LANG_KEY) || 'ml',
+      viewYear: now.getFullYear(),
+      viewMonth: now.getMonth(),
+      selectedKey: formatDateKey(now),
+      data: loadData()
+    };
+
+    function getItemsForDate(dateObj) {
+      const dow = dateObj.getDay(); // 4 = Thursday, 5 = Friday
+      let items = [...DAILY_ITEMS];
+      if (dow === 4) items = items.concat(THURSDAY_ITEMS);
+      if (dow === 5) items = items.concat(FRIDAY_ITEMS);
+      return items;
+    }
+
+    function getDayRecord(key) {
+      if (!state.data[key]) {
+        state.data[key] = { checks: {}, swalathCount: 0, kahf: [false, false, false] };
+      }
+      const rec = state.data[key];
+      if (!rec.checks) rec.checks = {};
+      if (typeof rec.swalathCount !== 'number') rec.swalathCount = 0;
+      if (!Array.isArray(rec.kahf) || rec.kahf.length !== 3) rec.kahf = [false, false, false];
+      return rec;
+    }
+
+    function isItemDone(rec, item) {
+      if (item.type === 'swalath') {
+        return rec.swalathCount >= item.target || Boolean(rec.checks[item.id]);
+      }
+      if (item.type === 'kahf') {
+        return rec.kahf.every(Boolean);
+      }
+      return Boolean(rec.checks[item.id]);
+    }
+
+    function getDayProgress(key) {
+      const dateObj = parseDateKey(key);
+      const items = getItemsForDate(dateObj);
+      const rec = state.data[key];
+      if (!rec) return { done: 0, total: items.length, pct: 0 };
+      let done = 0;
+      for (const item of items) {
+        if (isItemDone(rec, item)) done++;
+      }
+      return { done, total: items.length, pct: Math.round((done / items.length) * 100) };
+    }
+
+    function computeStreak() {
+      let streak = 0;
+      const cursor = new Date();
+      let todayProg = getDayProgress(formatDateKey(cursor));
+      if (todayProg.done < todayProg.total) {
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      while (true) {
+        const k = formatDateKey(cursor);
+        const p = getDayProgress(k);
+        if (p.done === p.total && p.total > 0) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function computeMonthCompleted(year, month) {
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      let count = 0;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const k = formatDateKey(new Date(year, month, d));
+        const p = getDayProgress(k);
+        if (p.done === p.total && p.total > 0) count++;
+      }
+      return count;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    function renderStaticText() {
+      const t = UI[state.lang];
+      document.documentElement.lang = state.lang;
+      document.getElementById('appTitle').textContent = t.appTitle;
+      document.getElementById('appSubtitle').textContent = t.appSubtitle;
+      document.getElementById('todayBtn').textContent = t.today;
+      document.getElementById('langBtn').textContent = t.langToggle;
+      document.getElementById('labelStreak').textContent = t.streak;
+      document.getElementById('labelMonthDone').textContent = t.monthDone;
+      document.getElementById('labelSelectedPct').textContent = t.selectedPct;
+      document.getElementById('legDone').textContent = t.legDone;
+      document.getElementById('legToday').textContent = t.legToday;
+      document.getElementById('legSpecial').textContent = t.legSpecial;
+      document.getElementById('progressLabel').textContent = t.progress;
+      document.getElementById('dailySectionTitle').textContent = t.dailySection;
+      document.getElementById('backupNote').textContent = t.backupNote;
+      document.getElementById('exportBtn').textContent = t.exportBtn;
+      document.getElementById('importBtn').textContent = t.importBtn;
+
+      const weekdaysRow = document.getElementById('weekdaysRow');
+      weekdaysRow.innerHTML = t.weekdays.map((w, idx) =>
+        `<div class="${idx === 4 || idx === 5 ? 'special-day-col' : ''}">${w}</div>`
+      ).join('');
+    }
+
+    function renderCalendar() {
+      const t = UI[state.lang];
+      document.getElementById('calTitle').textContent = `${t.months[state.viewMonth]} ${state.viewYear}`;
+
+      const calDays = document.getElementById('calDays');
+      calDays.innerHTML = '';
+
+      const firstDay = new Date(state.viewYear, state.viewMonth, 1).getDay();
+      const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+      const todayKey = formatDateKey(new Date());
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'day-cell empty';
+        calDays.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateObj = new Date(state.viewYear, state.viewMonth, d);
+        const key = formatDateKey(dateObj);
+        const dow = dateObj.getDay();
+        const prog = getDayProgress(key);
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'day-cell';
+        if (key === todayKey) cell.classList.add('today');
+        if (key === state.selectedKey) cell.classList.add('selected');
+        if (prog.done === prog.total && prog.total > 0) cell.classList.add('completed');
+
+        let indicatorHTML = '';
+        if (prog.done === prog.total && prog.total > 0) {
+          indicatorHTML = `<span class="check-badge">✓</span>`;
+        } else if (prog.done > 0) {
+          indicatorHTML = `<div class="mini-bar"><div class="mini-bar-fill" style="width:${prog.pct}%"></div></div>`;
+        }
+
+        const specialDot = (dow === 4 || dow === 5) ? `<span class="special-dot" title="Special Awrad"></span>` : '';
+
+        cell.innerHTML = `
+          ${specialDot}
+          <span class="day-num">${d}</span>
+          <div class="day-indicator">${indicatorHTML}</div>
+        `;
+
+        cell.addEventListener('click', () => {
+          state.selectedKey = key;
+          renderAll();
+        });
+
+        calDays.appendChild(cell);
+      }
+    }
+
+    function buildAwradCard(item, rec) {
+      const t = UI[state.lang];
+      const done = isItemDone(rec, item);
+      const wrap = document.createElement('div');
+      wrap.className = `awrad-item ${done ? 'done' : ''}`;
+
+      const name = state.lang === 'ml' ? item.ml : item.en;
+
+      if (item.type === 'swalath') {
+        wrap.innerHTML = `
+          <div class="awrad-row" data-toggle="swalath">
+            <div class="awrad-left">
+              <div class="custom-check">${done ? '✓' : ''}</div>
+              <div>
+                <div class="awrad-name">${name}</div>
+                <div class="awrad-sub">${t.swalathSub}</div>
+              </div>
+            </div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-readout">${rec.swalathCount} / 313</div>
+            <div class="counter-btns">
+              <button class="c-btn accent" type="button" data-add="1">+1</button>
+              <button class="c-btn" type="button" data-add="10">+10</button>
+              <button class="c-btn" type="button" data-add="100">+100</button>
+              <button class="c-btn" type="button" data-complete="313">${t.doneBtn}</button>
+              <button class="c-btn reset" type="button" data-reset="1">${t.resetBtn}</button>
+            </div>
+          </div>
+        `;
+
+        wrap.querySelector('[data-toggle="swalath"]').addEventListener('click', () => {
+          const r = getDayRecord(state.selectedKey);
+          if (isItemDone(r, item)) {
+            r.swalathCount = 0;
+            r.checks[item.id] = false;
+          } else {
+            r.swalathCount = 313;
+            r.checks[item.id] = true;
+          }
+          saveData();
+          renderAll();
+        });
+
+        wrap.querySelectorAll('[data-add]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const r = getDayRecord(state.selectedKey);
+            const inc = Number(btn.getAttribute('data-add'));
+            r.swalathCount = Math.min(313, r.swalathCount + inc);
+            r.checks[item.id] = r.swalathCount >= 313;
+            saveData();
+            renderAll();
+          });
+        });
+
+        wrap.querySelector('[data-complete]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          const r = getDayRecord(state.selectedKey);
+          r.swalathCount = 313;
+          r.checks[item.id] = true;
+          saveData();
+          renderAll();
+        });
+
+        wrap.querySelector('[data-reset]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          const r = getDayRecord(state.selectedKey);
+          r.swalathCount = 0;
+          r.checks[item.id] = false;
+          saveData();
+          renderAll();
+        });
+
+        return wrap;
+      }
+
+      if (item.type === 'kahf') {
+        const countDone = rec.kahf.filter(Boolean).length;
+        wrap.innerHTML = `
+          <div class="awrad-row" data-toggle="kahf">
+            <div class="awrad-left">
+              <div class="custom-check">${done ? '✓' : ''}</div>
+              <div>
+                <div class="awrad-name">${name} (${countDone}/3)</div>
+                <div class="awrad-sub">${t.kahfSub}</div>
+              </div>
+            </div>
+          </div>
+          <div class="kahf-pills">
+            ${[0, 1, 2].map(idx => `
+              <button type="button" class="kahf-pill ${rec.kahf[idx] ? 'active' : ''}" data-kahf="${idx}">
+                ${rec.kahf[idx] ? '✓ ' : ''}${t.timeLabel(idx + 1)}
+              </button>
+            `).join('')}
+          </div>
+        `;
+
+        wrap.querySelector('[data-toggle="kahf"]').addEventListener('click', () => {
+          const r = getDayRecord(state.selectedKey);
+          const allDone = r.kahf.every(Boolean);
+          r.kahf = allDone ? [false, false, false] : [true, true, true];
+          saveData();
+          renderAll();
+        });
+
+        wrap.querySelectorAll('[data-kahf]').forEach(pill => {
+          pill.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const r = getDayRecord(state.selectedKey);
+            const idx = Number(pill.getAttribute('data-kahf'));
+            r.kahf[idx] = !r.kahf[idx];
+            saveData();
+            renderAll();
+          });
+        });
+
+        return wrap;
+      }
+
+      // Standard check item
+      wrap.innerHTML = `
+        <div class="awrad-row">
+          <div class="awrad-left">
+            <div class="custom-check">${done ? '✓' : ''}</div>
+            <div class="awrad-name">${name}</div>
+          </div>
+        </div>
+      `;
+
+      wrap.querySelector('.awrad-row').addEventListener('click', () => {
+        const r = getDayRecord(state.selectedKey);
+        r.checks[item.id] = !r.checks[item.id];
+        saveData();
+        renderAll();
+      });
+
+      return wrap;
+    }
+
+    function renderChecklist() {
+      const t = UI[state.lang];
+      const dateObj = parseDateKey(state.selectedKey);
+      const dow = dateObj.getDay();
+      const rec = getDayRecord(state.selectedKey);
+      const prog = getDayProgress(state.selectedKey);
+
+      const dateStr = state.lang === 'ml'
+        ? `${dateObj.getDate()} ${t.months[dateObj.getMonth()]} ${dateObj.getFullYear()}, ${t.fullDays[dow]}`
+        : `${t.fullDays[dow]}, ${t.months[dateObj.getMonth()]} ${dateObj.getDate()}, ${dateObj.getFullYear()}`;
+
+      document.getElementById('selectedDateTitle').textContent = dateStr;
+
+      const tagEl = document.getElementById('dayTypeTag');
+      if (dow === 4) tagEl.textContent = t.thuTag;
+      else if (dow === 5) tagEl.textContent = t.friTag;
+      else tagEl.textContent = t.dailyTag;
+
+      const markAllBtn = document.getElementById('markAllBtn');
+      const allCompleted = prog.done === prog.total && prog.total > 0;
+      markAllBtn.textContent = allCompleted ? t.clearAll : t.markAll;
+
+      document.getElementById('progressCount').textContent = `${prog.done} / ${prog.total} (${prog.pct}%)`;
+      document.getElementById('progressFill').style.width = `${prog.pct}%`;
+
+      const dailyList = document.getElementById('dailyList');
+      dailyList.innerHTML = '';
+      for (const item of DAILY_ITEMS) {
+        dailyList.appendChild(buildAwradCard(item, rec));
+      }
+
+      const specialContainer = document.getElementById('specialContainer');
+      specialContainer.innerHTML = '';
+
+      if (dow === 4 || dow === 5) {
+        const box = document.createElement('div');
+        box.className = 'special-box';
+        const title = document.createElement('div');
+        title.className = 'section-title';
+        title.textContent = dow === 4 ? t.thuSection : t.friSection;
+        box.appendChild(title);
+
+        const list = document.createElement('div');
+        list.className = 'awrad-list';
+        const spItems = dow === 4 ? THURSDAY_ITEMS : FRIDAY_ITEMS;
+        for (const item of spItems) {
+          list.appendChild(buildAwradCard(item, rec));
+        }
+        box.appendChild(list);
+        specialContainer.appendChild(box);
+      }
+    }
+
+    function renderStats() {
+      const prog = getDayProgress(state.selectedKey);
+      document.getElementById('statStreak').textContent = computeStreak();
+      document.getElementById('statMonthDone').textContent = computeMonthCompleted(state.viewYear, state.viewMonth);
+      document.getElementById('statTodayPct').textContent = `${prog.pct}%`;
+    }
+
+    function renderAll() {
+      renderStaticText();
+      renderCalendar();
+      renderChecklist();
+      renderStats();
+    }
+
+    // Events
+    document.getElementById('prevMonth').addEventListener('click', () => {
+      state.viewMonth--;
+      if (state.viewMonth < 0) {
+        state.viewMonth = 11;
+        state.viewYear--;
+      }
+      renderAll();
+    });
+
+    document.getElementById('nextMonth').addEventListener('click', () => {
+      state.viewMonth++;
+      if (state.viewMonth > 11) {
+        state.viewMonth = 0;
+        state.viewYear++;
+      }
+      renderAll();
+    });
+
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      const today = new Date();
+      state.viewYear = today.getFullYear();
+      state.viewMonth = today.getMonth();
+      state.selectedKey = formatDateKey(today);
+      renderAll();
+    });
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      state.lang = state.lang === 'ml' ? 'en' : 'ml';
+      localStorage.setItem(LANG_KEY, state.lang);
+      renderAll();
+    });
+
+    document.getElementById('markAllBtn').addEventListener('click', () => {
+      const dateObj = parseDateKey(state.selectedKey);
+      const items = getItemsForDate(dateObj);
+      const r = getDayRecord(state.selectedKey);
+      const prog = getDayProgress(state.selectedKey);
+      const shouldComplete = prog.done < prog.total;
+
+      for (const item of items) {
+        if (item.type === 'swalath') {
+          r.swalathCount = shouldComplete ? 313 : 0;
+          r.checks[item.id] = shouldComplete;
+        } else if (item.type === 'kahf') {
+          r.kahf = shouldComplete ? [true, true, true] : [false, false, false];
+        } else {
+          r.checks[item.id] = shouldComplete;
+        }
+      }
+      saveData();
+      renderAll();
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `awrad-backup-${formatDateKey(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(UI[state.lang].exportedToast);
+    });
+
+    document.getElementById('importBtn').addEventListener('click', () => {
+      document.getElementById('importInput').click();
+    });
+
+    document.getElementById('importInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+            throw new Error('Invalid');
+          }
+          state.data = parsed;
+          saveData();
+          renderAll();
+          showToast(UI[state.lang].importedToast);
+        } catch (err) {
+          showToast(UI[state.lang].invalidFile);
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
