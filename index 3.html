@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Aurad Tracker" />
+  <meta name="theme-color" content="#04070f" />
+  <title>Daily Aurad Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070d1a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M36 16a16 16 0 1 0 12 26.5A13 13 0 1 1 36 16z' fill='%2360a5fa'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-obsidian: #04070f;
+      --bg-surface: #0a101d;
+      --bg-card: #0e1628;
+      --bg-card-hover: #131e36;
+      --bg-input: #070c17;
+      --blue-300: #93c5fd;
+      --blue-400: #60a5fa;
+      --blue-500: #3b82f6;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-900: #1e3a8a;
+      --blue-tint: rgba(37, 99, 235, 0.13);
+      --blue-tint-strong: rgba(59, 130, 246, 0.22);
+      --blue-glow: rgba(37, 99, 235, 0.32);
+      --border: rgba(59, 130, 246, 0.18);
+      --border-strong: rgba(96, 165, 250, 0.45);
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #7c8ea8;
+      --danger-text: #fca5a5;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(239, 68, 68, 0.32);
+      --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Noto Sans Malayalam", "Manjari", sans-serif;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(ellipse 85% 42% at 50% -8%, rgba(37, 99, 235, 0.25), transparent 70%),
+        radial-gradient(circle at 85% 30%, rgba(29, 78, 216, 0.08), transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 48px;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    /* Sticky Glass Header */
+    .header {
+      background: rgba(10, 16, 29, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-900));
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px var(--blue-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .brand h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: var(--blue-tint);
+      border-color: var(--border-strong);
+      color: #ffffff;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+      color: #ffffff;
+      border-color: rgba(147, 197, 253, 0.4);
+      box-shadow: 0 4px 14px var(--blue-glow);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
+    }
+
+    /* Executive KPI Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue-500), transparent);
+      opacity: 0.75;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #ffffff 15%, var(--blue-300) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 780px) {
+      .main-grid {
+        grid-template-columns: 365px 1fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Calendar */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .cal-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--blue-300);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--blue-tint-strong);
+      border-color: var(--border-strong);
+      color: #ffffff;
+    }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .weekdays .special-day-col {
+      color: var(--blue-400);
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .day-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+      padding: 2px;
+    }
+
+    .day-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .day-cell:hover:not(.empty) {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      color: #ffffff;
+    }
+
+    .day-cell.today:not(.selected) {
+      border-color: var(--blue-400);
+      background: rgba(59, 130, 246, 0.1);
+      color: #ffffff;
+    }
+
+    .day-cell.completed:not(.selected) {
+      background: rgba(37, 99, 235, 0.18);
+      border-color: rgba(59, 130, 246, 0.42);
+      color: #dbeafe;
+    }
+
+    .day-cell.selected {
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+      color: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 6px 16px var(--blue-glow);
+    }
+
+    .day-num {
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .day-indicator {
+      height: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 3px;
+      width: 68%;
+    }
+
+    .check-badge {
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--blue-300);
+    }
+
+    .day-cell.selected .check-badge {
+      color: #ffffff;
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 3.5px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .day-cell.selected .mini-bar {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--blue-400);
+      border-radius: 99px;
+    }
+
+    .day-cell.selected .mini-bar-fill {
+      background: #ffffff;
+    }
+
+    .special-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--blue-400);
+    }
+
+    .day-cell.selected .special-dot {
+      background: #ffffff;
+    }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Checklist Header & Ring Progress */
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .selected-date-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .day-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--blue-tint);
+      border: 1px solid var(--border);
+      color: var(--blue-300);
+      margin-top: 5px;
+    }
+
+    .progress-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ring-wrap {
+      width: 46px;
+      height: 46px;
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-wrap svg {
+      width: 46px;
+      height: 46px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(59, 130, 246, 0.16);
+      stroke-width: 4.5;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--blue-400);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.3s ease;
+    }
+
+    .ring-text {
+      position: absolute;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .progress-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-input);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue-600), var(--blue-400));
+      border-radius: 99px;
+      transition: width 0.28s ease;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.45);
+    }
+
+    .section-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue-400);
+      margin: 16px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-title:first-of-type {
+      margin-top: 2px;
+    }
+
+    .aurad-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .aurad-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      background: var(--bg-card);
+      transition: all 0.18s ease;
+    }
+
+    .aurad-item:hover {
+      border-color: rgba(96, 165, 250, 0.32);
+      background: var(--bg-card-hover);
+    }
+
+    .aurad-item.done {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(14, 22, 40, 0.95));
+      border-color: var(--border-strong);
+    }
+
+    .aurad-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .aurad-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .custom-check {
+      width: 23px;
+      height: 23px;
+      border-radius: 7px;
+      border: 1.8px solid rgba(96, 165, 250, 0.45);
+      background: var(--bg-input);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      transition: all 0.16s ease;
+    }
+
+    .aurad-item.done .custom-check {
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+      border-color: var(--blue-300);
+      box-shadow: 0 2px 10px var(--blue-glow);
+    }
+
+    .aurad-name {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .aurad-item.done .aurad-name {
+      color: #ffffff;
+    }
+
+    .aurad-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Swalath 313 Counter */
+    .counter-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(59, 130, 246, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .counter-readout {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--blue-300);
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      padding: 6px 12px;
+      border-radius: 10px;
+      min-width: 98px;
+      text-align: center;
+    }
+
+    .counter-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .c-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .c-btn:hover {
+      background: var(--blue-tint-strong);
+      border-color: var(--border-strong);
+      color: #ffffff;
+    }
+
+    .c-btn:active {
+      transform: scale(0.95);
+    }
+
+    .c-btn.accent {
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+      color: #ffffff;
+      border-color: rgba(147, 197, 253, 0.4);
+    }
+
+    .c-btn.reset {
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    /* Sub-option Pills (Rawathib, Burda, Kahf) */
+    .option-pills {
+      display: grid;
+      gap: 8px;
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px solid rgba(59, 130, 246, 0.14);
+    }
+
+    .option-pills.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .option-pills.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .option-pills.cols-5 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .option-pills.cols-5 .opt-pill {
+      flex: 1 1 86px;
+    }
+
+    .opt-pill {
+      padding: 8px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .opt-pill:hover {
+      border-color: var(--border-strong);
+      background: rgba(37, 99, 235, 0.12);
+      color: #ffffff;
+    }
+
+    .opt-pill:active {
+      transform: scale(0.97);
+    }
+
+    .opt-pill.active {
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+      color: #ffffff;
+      border-color: rgba(147, 197, 253, 0.5);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
+    }
+
+    .pill-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(96, 165, 250, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .opt-pill.active .pill-box {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Special Highlight Box */
+    .special-box {
+      background: linear-gradient(180deg, rgba(30, 58, 138, 0.24) 0%, rgba(10, 16, 29, 0.9) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      border-radius: 16px;
+      padding: 13px;
+      margin-top: 16px;
+    }
+
+    .special-box .section-title {
+      margin-top: 0;
+    }
+
+    /* Backup Footer */
+    .backup-bar {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .backup-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            <path d="M19 3v4"/><path d="M21 5h-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="appTitle">ദൈനംദിന ഔറാദ് ട്രാക്കർ</h1>
+          <p id="appSubtitle">കലണ്ടർ അനുസരിച്ച് നിങ്ങളുടെ ഔറാദുകൾ രേഖപ്പെടുത്താം</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="todayBtn" type="button">ഇന്ന്</button>
+        <button class="btn btn-primary" id="langBtn" type="button">English</button>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="statStreak">0</div>
+        <div class="stat-label" id="labelStreak">തുടർച്ചയായ ദിവസങ്ങൾ</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statMonthDone">0</div>
+        <div class="stat-label" id="labelMonthDone">ഈ മാസം പൂർത്തിയായത്</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statTodayPct">0%</div>
+        <div class="stat-label" id="labelSelectedPct">തിരഞ്ഞെടുത്ത ദിവസം</div>
+      </div>
+    </section>
+
+    <!-- Main Layout -->
+    <main class="main-grid">
+      <!-- Calendar Card -->
+      <section class="card">
+        <div class="cal-header">
+          <button class="icon-btn" id="prevMonth" type="button" aria-label="Previous Month">‹</button>
+          <div class="cal-title" id="calTitle"></div>
+          <button class="icon-btn" id="nextMonth" type="button" aria-label="Next Month">›</button>
+        </div>
+        <div class="weekdays" id="weekdaysRow"></div>
+        <div class="cal-days" id="calDays"></div>
+        <div class="cal-legend">
+          <div class="legend-item">
+            <span class="legend-swatch" style="background: rgba(37, 99, 235, 0.25); border: 1px solid rgba(59, 130, 246, 0.55);"></span>
+            <span id="legDone">പൂർത്തിയായത്</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch" style="background: rgba(59, 130, 246, 0.12); border: 1.5px solid #60a5fa;"></span>
+            <span id="legToday">ഇന്ന്</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch" style="background: #60a5fa; border-radius: 50%; width: 7px; height: 7px;"></span>
+            <span id="legSpecial">വ്യാഴം / വെള്ളി</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checklist Card -->
+      <section class="card">
+        <div class="day-header">
+          <div>
+            <div class="selected-date-title" id="selectedDateTitle"></div>
+            <div class="day-tag" id="dayTypeTag"></div>
+          </div>
+          <button class="btn" id="markAllBtn" type="button">എല്ലാം പൂർത്തിയാക്കുക</button>
+        </div>
+
+        <div class="progress-card">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 46 46">
+              <circle class="ring-bg" cx="23" cy="23" r="19"></circle>
+              <circle class="ring-fg" id="progressRing" cx="23" cy="23" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"></circle>
+            </svg>
+            <span class="ring-text" id="ringPctText">0%</span>
+          </div>
+          <div class="progress-details">
+            <div class="progress-meta">
+              <span id="progressLabel">ഇന്നത്തെ പുരോഗതി</span>
+              <span id="progressCount">0 / 8</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title" id="dailySectionTitle">ദൈനംദിന ഔറാദുകൾ</div>
+        <div class="aurad-list" id="dailyList"></div>
+
+        <div id="specialContainer"></div>
+
+        <!-- Backup Controls -->
+        <div class="backup-bar">
+          <div class="backup-note" id="backupNote">ഡാറ്റ ഈ ബ്രൗസറിൽ തനിയെ സേവ് ആകും.</div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" id="exportBtn" type="button">ബാക്കപ്പ് (Export)</button>
+            <button class="btn" id="importBtn" type="button">റീസ്റ്റോർ (Import)</button>
+            <input type="file" id="importInput" accept=".json" style="display:none;" />
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Preserves all existing progress saved on the user's device
+    const STORAGE_KEY = 'daily_awrad_tracker_v1';
+    const LANG_KEY = 'daily_awrad_tracker_lang';
+
+    const DAILY_ITEMS = [
+      { id: 'juzu', en: '1 Juzu', ml: '1 ജുസ്അ്' },
+      { id: 'ayath10', en: '10 Ayath', ml: '10 ആയത്ത്' },
+      { id: 'mulk', en: 'Surah Al-Mulk', ml: 'സൂറത്തുൽ മുൽക്ക് (Mulk)' },
+      { id: 'waqia', en: 'Surah Al-Waqia', ml: 'സൂറത്തുൽ വാഖിഅ (Waqia)' },
+      { id: 'haddad', en: 'Haddad Ratib', ml: 'ഹദ്ദാദ് (Haddad)' },
+      { id: 'rawathiba', en: 'Rawathib', ml: 'റവാതിബ് (Rawathib)', type: 'rawathiba' },
+      { id: 'burda', en: 'Burda', ml: 'ബുർദ (Burda)', type: 'burda' },
+      { id: 'swalath313', en: 'Swalath 313', ml: 'സ്വലാത്ത് 313', type: 'swalath', target: 313 }
+    ];
+
+    const RAWATHIBA_OPTIONS = [
+      { key: 'subhi', ml: 'സുബ്ഹി', en: 'Subhi' },
+      { key: 'dhuhr', ml: 'ളുഹ്ർ', en: 'Dhuhr' },
+      { key: 'asr', ml: 'അസ്ർ', en: 'Asr' },
+      { key: 'maghrib', ml: 'മഗ്‌രിബ്', en: 'Maghrib' },
+      { key: 'isha', ml: 'ഇശാ', en: 'Isha' }
+    ];
+
+    const BURDA_OPTIONS = [
+      { key: '10', ml: '10 ബൈത്ത്', en: '10 Baith' },
+      { key: 'full', ml: 'ഫുൾ', en: 'Full' }
+    ];
+
+    const THURSDAY_ITEMS = [
+      { id: 'thajeelul_futhooh', en: 'Thajeelul Futhooh', ml: 'തഅ്ജീലുൽ ഫുതൂഹ് (Thajeelul Futhooh)' },
+      { id: 'thajul_ulama_swalath', en: 'Thajul Ulama Swalath', ml: 'താജുൽ ഉലമ സ്വലാത്ത് (Thajul Ulama Swalath)' }
+    ];
+
+    const FRIDAY_ITEMS = [
+      { id: 'al_kahf_3', en: 'Al Kahf (3 Times)', ml: 'അൽ കഹ്ഫ് (3 തവണ)', type: 'kahf', target: 3 }
+    ];
+
+    const UI = {
+      ml: {
+        appTitle: 'ദൈനംദിന ഔറാദ് ട്രാക്കർ',
+        appSubtitle: 'കലണ്ടർ അനുസരിച്ച് നിങ്ങളുടെ ഔറാദുകൾ രേഖപ്പെടുത്താം',
+        today: 'ഇന്ന്',
+        langToggle: 'English',
+        streak: 'തുടർച്ചയായ ദിവസങ്ങൾ',
+        monthDone: 'ഈ മാസം പൂർത്തിയായത്',
+        selectedPct: 'തിരഞ്ഞെടുത്ത ദിവസം',
+        weekdays: ['ഞാ', 'തി', 'ചൊ', 'ബു', 'വ്യാ', 'വെ', 'ശ'],
+        fullDays: ['ഞായറാഴ്ച', 'തിങ്കളാഴ്ച', 'ചൊവ്വാഴ്ച', 'ബുധനാഴ്ച', 'വ്യാഴാഴ്ച', 'വെള്ളിയാഴ്ച', 'ശനിയാഴ്ച'],
+        months: ['ജനുവരി', 'ഫെബ്രുവരി', 'മാർച്ച്', 'ഏപ്രിൽ', 'മേയ്', 'ജൂൺ', 'ജൂലൈ', 'ഓഗസ്റ്റ്', 'സെപ്റ്റംബർ', 'ഒക്ടോബർ', 'നവംബർ', 'ഡിസംബർ'],
+        legDone: 'പൂർത്തിയായത്',
+        legToday: 'ഇന്ന്',
+        legSpecial: 'വ്യാഴം / വെള്ളി',
+        dailyTag: 'സാധാരണ ദിവസം • 8 ഔറാദുകൾ',
+        thuTag: 'വ്യാഴാഴ്ച പ്രത്യേക ഔറാദുകൾ ഉൾപ്പെടെ • 10 എണ്ണം',
+        friTag: 'വെള്ളിയാഴ്ച പ്രത്യേക ഔറാദ് ഉൾപ്പെടെ • 9 എണ്ണം',
+        markAll: 'എല്ലാം പൂർത്തിയാക്കുക',
+        clearAll: 'എല്ലാം ഒഴിവാക്കുക',
+        progress: 'ഇന്നത്തെ പുരോഗതി',
+        dailySection: 'ദൈനംദിന ഔറാദുകൾ (Daily)',
+        thuSection: 'വ്യാഴാഴ്ച പ്രത്യേക ഔറാദുകൾ (Thursday)',
+        friSection: 'വെള്ളിയാഴ്ച പ്രത്യേക ഔറാദ് (Friday)',
+        backupNote: 'വിവരങ്ങൾ നിങ്ങളുടെ ബ്രൗസറിൽ തനിയെ സേവ് ആകും.',
+        exportBtn: 'ബാക്കപ്പ് (Export)',
+        importBtn: 'റീസ്റ്റോർ (Import)',
+        swalathSub: 'തസ്ബീഹ് കൗണ്ടർ ഉപയോഗിച്ച് എണ്ണാം',
+        rawathibaSub: 'ഓരോ വഖ്തിന്റെയും റവാതിബ് ടിക്ക് ചെയ്യുക',
+        burdaSub: '10 ബൈത്ത് അല്ലെങ്കിൽ ഫുൾ തിരഞ്ഞെടുക്കുക',
+        kahfSub: 'ഓരോ തവണ ഓതുമ്പോഴും താഴെ ടാപ്പ് ചെയ്യുക',
+        timeLabel: (n) => `${n}-ാം തവണ`,
+        doneBtn: '313 പൂർത്തിയായി',
+        resetBtn: 'റീസെറ്റ്',
+        exportedToast: 'ബാക്കപ്പ് ഫയൽ ഡൗൺലോഡ് ചെയ്തു!',
+        importedToast: 'ഡാറ്റ വിജയകരമായി റീസ്റ്റോർ ചെയ്തു!',
+        invalidFile: 'ശരിയായ ബാക്കപ്പ് ഫയൽ അല്ല!'
+      },
+      en: {
+        appTitle: 'Daily Aurad Tracker',
+        appSubtitle: 'Track your daily & weekly Aurad on the calendar',
+        today: 'Today',
+        langToggle: 'മലയാളം',
+        streak: 'Current Streak',
+        monthDone: 'Completed This Month',
+        selectedPct: 'Selected Day',
+        weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        fullDays: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        legDone: 'Completed',
+        legToday: 'Today',
+        legSpecial: 'Thu / Fri Special',
+        dailyTag: 'Regular Day • 8 Aurad',
+        thuTag: 'Includes Thursday Special • 10 Aurad',
+        friTag: 'Includes Friday Special • 9 Aurad',
+        markAll: 'Mark All Done',
+        clearAll: 'Clear All',
+        progress: 'Progress',
+        dailySection: 'Daily Aurad',
+        thuSection: 'Thursday Special Aurad',
+        friSection: 'Friday Special Aurad',
+        backupNote: 'Your progress is saved automatically in this browser.',
+        exportBtn: 'Export Backup',
+        importBtn: 'Import Backup',
+        swalathSub: 'Use the counter below to track 313',
+        rawathibaSub: 'Tick each prayer Rawathib below',
+        burdaSub: 'Select 10 Baith or Full',
+        kahfSub: 'Tap each pill as you complete each recitation',
+        timeLabel: (n) => `Time ${n}`,
+        doneBtn: 'Complete 313',
+        resetBtn: 'Reset',
+        exportedToast: 'Backup file downloaded!',
+        importedToast: 'Backup restored successfully!',
+        invalidFile: 'Invalid backup file!'
+      }
+    };
+
+    function formatDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function loadData() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+      } catch (e) {}
+    }
+
+    const now = new Date();
+    const state = {
+      lang: localStorage.getItem(LANG_KEY) || 'ml',
+      viewYear: now.getFullYear(),
+      viewMonth: now.getMonth(),
+      selectedKey: formatDateKey(now),
+      data: loadData()
+    };
+
+    function getItemsForDate(dateObj) {
+      const dow = dateObj.getDay();
+      let items = [...DAILY_ITEMS];
+      if (dow === 4) items = items.concat(THURSDAY_ITEMS);
+      if (dow === 5) items = items.concat(FRIDAY_ITEMS);
+      return items;
+    }
+
+    function getDayRecord(key) {
+      if (!state.data[key]) {
+        state.data[key] = {
+          checks: {},
+          swalathCount: 0,
+          kahf: [false, false, false],
+          rawathiba: [false, false, false, false, false],
+          burda: null
+        };
+      }
+      const rec = state.data[key];
+      if (!rec.checks) rec.checks = {};
+      if (typeof rec.swalathCount !== 'number') rec.swalathCount = 0;
+      if (!Array.isArray(rec.kahf) || rec.kahf.length !== 3) rec.kahf = [false, false, false];
+      if (Array.isArray(rec.rawathiba) && rec.rawathiba.length === 4) {
+        rec.rawathiba = [false, ...rec.rawathiba];
+      } else if (!Array.isArray(rec.rawathiba) || rec.rawathiba.length !== 5) {
+        rec.rawathiba = rec.checks.rawathiba
+          ? [true, true, true, true, true]
+          : [false, false, false, false, false];
+      }
+      if (typeof rec.burda === 'undefined') {
+        rec.burda = rec.checks.burda ? 'full' : null;
+      }
+      return rec;
+    }
+
+    function isItemDone(rec, item) {
+      if (!rec) return false;
+      const checks = rec.checks || {};
+      if (item.type === 'swalath') {
+        return (rec.swalathCount || 0) >= item.target || Boolean(checks[item.id]);
+      }
+      if (item.type === 'kahf') {
+        return Array.isArray(rec.kahf) && rec.kahf.length === 3 && rec.kahf.every(Boolean);
+      }
+      if (item.type === 'rawathiba') {
+        if (Array.isArray(rec.rawathiba) && rec.rawathiba.length === 5) {
+          return rec.rawathiba.every(Boolean);
+        }
+        if (Array.isArray(rec.rawathiba) && rec.rawathiba.length === 4) {
+          return false;
+        }
+        return Boolean(checks[item.id]);
+      }
+      if (item.type === 'burda') {
+        return rec.burda === '10' || rec.burda === 'full';
+      }
+      return Boolean(checks[item.id]);
+    }
+
+    function getDayProgress(key) {
+      const dateObj = parseDateKey(key);
+      const items = getItemsForDate(dateObj);
+      const rec = state.data[key];
+      if (!rec) return { done: 0, total: items.length, pct: 0 };
+      let done = 0;
+      for (const item of items) {
+        if (isItemDone(rec, item)) done++;
+      }
+      return { done, total: items.length, pct: Math.round((done / items.length) * 100) };
+    }
+
+    function computeStreak() {
+      let streak = 0;
+      const cursor = new Date();
+      let todayProg = getDayProgress(formatDateKey(cursor));
+      if (todayProg.done < todayProg.total) {
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      while (true) {
+        const k = formatDateKey(cursor);
+        const p = getDayProgress(k);
+        if (p.done === p.total && p.total > 0) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function computeMonthCompleted(year, month) {
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      let count = 0;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const k = formatDateKey(new Date(year, month, d));
+        const p = getDayProgress(k);
+        if (p.done === p.total && p.total > 0) count++;
+      }
+      return count;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    function renderStaticText() {
+      const t = UI[state.lang];
+      document.documentElement.lang = state.lang;
+      document.getElementById('appTitle').textContent = t.appTitle;
+      document.getElementById('appSubtitle').textContent = t.appSubtitle;
+      document.getElementById('todayBtn').textContent = t.today;
+      document.getElementById('langBtn').textContent = t.langToggle;
+      document.getElementById('labelStreak').textContent = t.streak;
+      document.getElementById('labelMonthDone').textContent = t.monthDone;
+      document.getElementById('labelSelectedPct').textContent = t.selectedPct;
+      document.getElementById('legDone').textContent = t.legDone;
+      document.getElementById('legToday').textContent = t.legToday;
+      document.getElementById('legSpecial').textContent = t.legSpecial;
+      document.getElementById('progressLabel').textContent = t.progress;
+      document.getElementById('dailySectionTitle').textContent = t.dailySection;
+      document.getElementById('backupNote').textContent = t.backupNote;
+      document.getElementById('exportBtn').textContent = t.exportBtn;
+      document.getElementById('importBtn').textContent = t.importBtn;
+
+      const weekdaysRow = document.getElementById('weekdaysRow');
+      weekdaysRow.innerHTML = t.weekdays.map((w, idx) =>
+        `<div class="${idx === 4 || idx === 5 ? 'special-day-col' : ''}">${w}</div>`
+      ).join('');
+    }
+
+    function renderCalendar() {
+      const t = UI[state.lang];
+      document.getElementById('calTitle').textContent = `${t.months[state.viewMonth]} ${state.viewYear}`;
+
+      const calDays = document.getElementById('calDays');
+      calDays.innerHTML = '';
+
+      const firstDay = new Date(state.viewYear, state.viewMonth, 1).getDay();
+      const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+      const todayKey = formatDateKey(new Date());
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'day-cell empty';
+        calDays.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateObj = new Date(state.viewYear, state.viewMonth, d);
+        const key = formatDateKey(dateObj);
+        const dow = dateObj.getDay();
+        const prog = getDayProgress(key);
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'day-cell';
+        if (key === todayKey) cell.classList.add('today');
+        if (key === state.selectedKey) cell.classList.add('selected');
+        if (prog.done === prog.total && prog.total > 0) cell.classList.add('completed');
+
+        let indicatorHTML = '';
+        if (prog.done === prog.total && prog.total > 0) {
+          indicatorHTML = `<span class="check-badge">✓</span>`;
+        } else if (prog.done > 0) {
+          indicatorHTML = `<div class="mini-bar"><div class="mini-bar-fill" style="width:${prog.pct}%"></div></div>`;
+        }
+
+        const specialDot = (dow === 4 || dow === 5) ? `<span class="special-dot" title="Special Aurad"></span>` : '';
+
+        cell.innerHTML = `
+          ${specialDot}
+          <span class="day-num">${d}</span>
+          <div class="day-indicator">${indicatorHTML}</div>
+        `;
+
+        cell.addEventListener('click', () => {
+          state.selectedKey = key;
+          renderAll();
+        });
+
+        calDays.appendChild(cell);
+      }
+    }
+
+    function buildAuradCard(item, rec) {
+      const t = UI[state.lang];
+      const done = isItemDone(rec, item);
+      const wrap = document.createElement('div');
+      wrap.className = `aurad-item ${done ? 'done' : ''}`;
+
+      const name = state.lang === 'ml' ? item.ml : item.en;
+
+      if (item.type === 'rawathiba') {
+        const countDone = rec.rawathiba.filter(Boolean).length;
+        wrap.innerHTML = `
+          <div class="aurad-row" data-toggle="rawathiba">
+            <div class="aurad-left">
+              <div class="custom-check">${done ? '✓' : ''}</div>
+              <div>
+                <div class="aurad-name">${name} (${countDone}/5)</div>
+                <div class="aurad-sub">${t.rawathibaSub}</div>
+              </div>
+            </div>
+          </div>
+          <div class="option-pills cols-5">
+            ${RAWATHIBA_OPTIONS.map((opt, idx) => `
+              <button type="button" class="opt-pill ${rec.rawathiba[idx] ? 'active' : ''}" data-rawathiba="${idx}">
+                <span class="pill-box">${rec.rawathiba[idx] ? '✓' : ''}</span>
+                <span>${state.lang === 'ml' ? opt.ml : opt.en}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+
+        wrap.querySelector('[data-toggle="rawathiba"]').addEventListener('click', () => {
+          const r = getDayRecord(state.selectedKey);
+          const allDone = r.rawathiba.every(Boolean);
+          r.rawathiba = allDone
+            ? [false, false, false, false, false]
+            : [true, true, true, true, true];
+          r.checks[item.id] = !allDone;
+          saveData();
+          renderAll();
+        });
+
+        wrap.querySelectorAll('[data-rawathiba]').forEach(pill => {
+          pill.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const r = getDayRecord(state.selectedKey);
+            const idx = Number(pill.getAttribute('data-rawathiba'));
+            r.rawathiba[idx] = !r.rawathiba[idx];
+            r.checks[item.id] = r.rawathiba.every(Boolean);
+            saveData();
+            renderAll();
+          });
+        });
+
+        return wrap;
+      }
+
+      if (item.type === 'burda') {
+        const selectedOpt = BURDA_OPTIONS.find(o => o.key === rec.burda);
+        const statusLabel = selectedOpt ? ` (${state.lang === 'ml' ? selectedOpt.ml : selectedOpt.en})` : '';
+        wrap.innerHTML = `
+          <div class="aurad-row" data-toggle="burda">
+            <div class="aurad-left">
+              <div class="custom-check">${done ? '✓' : ''}</div>
+              <div>
+                <div class="aurad-name">${name}${statusLabel}</div>
+                <div class="aurad-sub">${t.burdaSub}</div>
+              </div>
+            </div>
+          </div>
+          <div class="option-pills cols-2">
+            ${BURDA_OPTIONS.map(opt => {
+              const active = rec.burda === opt.key;
+              return `
+                <button type="button" class="opt-pill ${active ? 'active' : ''}" data-burda="${opt.key}">
+                  <span class="pill-box">${active ? '✓' : ''}</span>
+                  <span>${state.lang === 'ml' ? opt.ml : opt.en}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        wrap.querySelector('[data-toggle="burda"]').addEventListener('click', () => {
+          const r = getDayRecord(state.selectedKey);
+          if (r.burda) {
+            r.burda = null;
+            r.checks[item.id] = false;
+          } else {
+            r.burda = '10';
+            r.checks[item.id] = true;
+          }
+          saveData();
+          renderAll();
+        });
+
+        wrap.querySelectorAll('[data-burda]').forEach(pill => {
+          pill.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const r = getDayRecord(state.selectedKey);
+            const val = pill.getAttribute('data-burda');
+            r.burda = (r.burda === val) ? null : val;
+            r.checks[item.id] = Boolean(r.burda);
+            saveData();
+            renderAll();
+          });
+        });
+
+        return wrap;
+      }
+
+      if (item.type === 'swalath') {
+        wrap.innerHTML = `
+          <div class="aurad-row" data-toggle="swalath">
+            <div class="aurad-left">
+              <div class="custom-check">${done ? '✓' : ''}</div>
+              <div>
+                <div class="aurad-name">${name}</div>
+                <div class="aurad-sub">${t.swalathSub}</div>
+              </div>
+            </div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-readout">${rec.swalathCount} / 313</div>
+            <div class="counter-btns">
+              <button class="c-btn accent" type="button" data-add="1">+1</button>
+              <button class="c-btn" type="button" data-add="10">+10</button>
+              <button class="c-btn" type="button" data-add="100">+100</button>
+              <button class="c-btn" type="button" data-complete="313">${t.doneBtn}</button>
+              <button class="c-btn reset" type="button" data-reset="1">${t.resetBtn}</button>
+            </div>
+          </div>
+        `;
+
+        wrap.querySelector('[data-toggle="swalath"]').addEventListener('click', () => {
+          const r = getDayRecord(state.selectedKey);
+          if (isItemDone(r, item)) {
+            r.swalathCount = 0;
+            r.checks[item.id] = false;
+          } else {
+            r.swalathCount = 313;
+            r.checks[item.id] = true;
+          }
+          saveData();
+          renderAll();
+        });
+
+        wrap.querySelectorAll('[data-add]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const r = getDayRecord(state.selectedKey);
+            const inc = Number(btn.getAttribute('data-add'));
+            r.swalathCount = Math.min(313, r.swalathCount + inc);
+            r.checks[item.id] = r.swalathCount >= 313;
+            saveData();
+            renderAll();
+          });
+        });
+
+        wrap.querySelector('[data-complete]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          const r = getDayRecord(state.selectedKey);
+          r.swalathCount = 313;
+          r.checks[item.id] = true;
+          saveData();
+          renderAll();
+        });
+
+        wrap.querySelector('[data-reset]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          const r = getDayRecord(state.selectedKey);
+          r.swalathCount = 0;
+          r.checks[item.id] = false;
+          saveData();
+          renderAll();
+        });
+
+        return wrap;
+      }
+
+      if (item.type === 'kahf') {
+        const countDone = rec.kahf.filter(Boolean).length;
+        wrap.innerHTML = `
+          <div class="aurad-row" data-toggle="kahf">
+            <div class="aurad-left">
+              <div class="custom-check">${done ? '✓' : ''}</div>
+              <div>
+                <div class="aurad-name">${name} (${countDone}/3)</div>
+                <div class="aurad-sub">${t.kahfSub}</div>
+              </div>
+            </div>
+          </div>
+          <div class="option-pills cols-3">
+            ${[0, 1, 2].map(idx => `
+              <button type="button" class="opt-pill ${rec.kahf[idx] ? 'active' : ''}" data-kahf="${idx}">
+                ${rec.kahf[idx] ? '✓ ' : ''}${t.timeLabel(idx + 1)}
+              </button>
+            `).join('')}
+          </div>
+        `;
+
+        wrap.querySelector('[data-toggle="kahf"]').addEventListener('click', () => {
+          const r = getDayRecord(state.selectedKey);
+          const allDone = r.kahf.every(Boolean);
+          r.kahf = allDone ? [false, false, false] : [true, true, true];
+          saveData();
+          renderAll();
+        });
+
+        wrap.querySelectorAll('[data-kahf]').forEach(pill => {
+          pill.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const r = getDayRecord(state.selectedKey);
+            const idx = Number(pill.getAttribute('data-kahf'));
+            r.kahf[idx] = !r.kahf[idx];
+            saveData();
+            renderAll();
+          });
+        });
+
+        return wrap;
+      }
+
+      // Standard check item
+      wrap.innerHTML = `
+        <div class="aurad-row">
+          <div class="aurad-left">
+            <div class="custom-check">${done ? '✓' : ''}</div>
+            <div class="aurad-name">${name}</div>
+          </div>
+        </div>
+      `;
+
+      wrap.querySelector('.aurad-row').addEventListener('click', () => {
+        const r = getDayRecord(state.selectedKey);
+        r.checks[item.id] = !r.checks[item.id];
+        saveData();
+        renderAll();
+      });
+
+      return wrap;
+    }
+
+    function renderChecklist() {
+      const t = UI[state.lang];
+      const dateObj = parseDateKey(state.selectedKey);
+      const dow = dateObj.getDay();
+      const rec = getDayRecord(state.selectedKey);
+      const prog = getDayProgress(state.selectedKey);
+
+      const dateStr = state.lang === 'ml'
+        ? `${dateObj.getDate()} ${t.months[dateObj.getMonth()]} ${dateObj.getFullYear()}, ${t.fullDays[dow]}`
+        : `${t.fullDays[dow]}, ${t.months[dateObj.getMonth()]} ${dateObj.getDate()}, ${dateObj.getFullYear()}`;
+
+      document.getElementById('selectedDateTitle').textContent = dateStr;
+
+      const tagEl = document.getElementById('dayTypeTag');
+      if (dow === 4) tagEl.textContent = t.thuTag;
+      else if (dow === 5) tagEl.textContent = t.friTag;
+      else tagEl.textContent = t.dailyTag;
+
+      const markAllBtn = document.getElementById('markAllBtn');
+      const allCompleted = prog.done === prog.total && prog.total > 0;
+      markAllBtn.textContent = allCompleted ? t.clearAll : t.markAll;
+
+      document.getElementById('progressCount').textContent = `${prog.done} / ${prog.total}`;
+      document.getElementById('progressFill').style.width = `${prog.pct}%`;
+      document.getElementById('ringPctText').textContent = `${prog.pct}%`;
+      const circumference = 119.38;
+      const offset = circumference - (prog.pct / 100) * circumference;
+      document.getElementById('progressRing').style.strokeDashoffset = offset;
+
+      const dailyList = document.getElementById('dailyList');
+      dailyList.innerHTML = '';
+      for (const item of DAILY_ITEMS) {
+        dailyList.appendChild(buildAuradCard(item, rec));
+      }
+
+      const specialContainer = document.getElementById('specialContainer');
+      specialContainer.innerHTML = '';
+
+      if (dow === 4 || dow === 5) {
+        const box = document.createElement('div');
+        box.className = 'special-box';
+        const title = document.createElement('div');
+        title.className = 'section-title';
+        title.textContent = dow === 4 ? t.thuSection : t.friSection;
+        box.appendChild(title);
+
+        const list = document.createElement('div');
+        list.className = 'aurad-list';
+        const spItems = dow === 4 ? THURSDAY_ITEMS : FRIDAY_ITEMS;
+        for (const item of spItems) {
+          list.appendChild(buildAuradCard(item, rec));
+        }
+        box.appendChild(list);
+        specialContainer.appendChild(box);
+      }
+    }
+
+    function renderStats() {
+      const prog = getDayProgress(state.selectedKey);
+      document.getElementById('statStreak').textContent = computeStreak();
+      document.getElementById('statMonthDone').textContent = computeMonthCompleted(state.viewYear, state.viewMonth);
+      document.getElementById('statTodayPct').textContent = `${prog.pct}%`;
+    }
+
+    function renderAll() {
+      renderStaticText();
+      renderCalendar();
+      renderChecklist();
+      renderStats();
+    }
+
+    // Events
+    document.getElementById('prevMonth').addEventListener('click', () => {
+      state.viewMonth--;
+      if (state.viewMonth < 0) {
+        state.viewMonth = 11;
+        state.viewYear--;
+      }
+      renderAll();
+    });
+
+    document.getElementById('nextMonth').addEventListener('click', () => {
+      state.viewMonth++;
+      if (state.viewMonth > 11) {
+        state.viewMonth = 0;
+        state.viewYear++;
+      }
+      renderAll();
+    });
+
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      const today = new Date();
+      state.viewYear = today.getFullYear();
+      state.viewMonth = today.getMonth();
+      state.selectedKey = formatDateKey(today);
+      renderAll();
+    });
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      state.lang = state.lang === 'ml' ? 'en' : 'ml';
+      localStorage.setItem(LANG_KEY, state.lang);
+      renderAll();
+    });
+
+    document.getElementById('markAllBtn').addEventListener('click', () => {
+      const dateObj = parseDateKey(state.selectedKey);
+      const items = getItemsForDate(dateObj);
+      const r = getDayRecord(state.selectedKey);
+      const prog = getDayProgress(state.selectedKey);
+      const shouldComplete = prog.done < prog.total;
+
+      for (const item of items) {
+        if (item.type === 'swalath') {
+          r.swalathCount = shouldComplete ? 313 : 0;
+          r.checks[item.id] = shouldComplete;
+        } else if (item.type === 'kahf') {
+          r.kahf = shouldComplete ? [true, true, true] : [false, false, false];
+        } else if (item.type === 'rawathiba') {
+          r.rawathiba = shouldComplete
+            ? [true, true, true, true, true]
+            : [false, false, false, false, false];
+          r.checks[item.id] = shouldComplete;
+        } else if (item.type === 'burda') {
+          r.burda = shouldComplete ? 'full' : null;
+          r.checks[item.id] = shouldComplete;
+        } else {
+          r.checks[item.id] = shouldComplete;
+        }
+      }
+      saveData();
+      renderAll();
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `aurad-backup-${formatDateKey(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(UI[state.lang].exportedToast);
+    });
+
+    document.getElementById('importBtn').addEventListener('click', () => {
+      document.getElementById('importInput').click();
+    });
+
+    document.getElementById('importInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+            throw new Error('Invalid');
+          }
+          state.data = parsed;
+          saveData();
+          renderAll();
+          showToast(UI[state.lang].importedToast);
+        } catch (err) {
+          showToast(UI[state.lang].invalidFile);
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
